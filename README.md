@@ -1,7 +1,0 @@
-# animal_classifier
-```txt
-streamlit
-tensorflow==2.20.0
-numpy<2.2
-Pillow
-```

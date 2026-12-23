@@ -10,7 +10,7 @@ from PIL import Image
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Animal Classifier",
+    page_title="Animal Recognition",
     page_icon="🐾",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -40,28 +40,20 @@ header[data-testid="stHeader"] {
     background: #ffffff !important;
 }
 
+/* Hide unwanted heading */
+h1,
+[data-testid="stHeading"] {
+    display: none !important;
+}
+
 .block-container {
     max-width: 1050px;
     padding: 1rem 1.5rem 0.5rem;
 }
 
 /* Text */
-h1, h2, h3, p, label, span {
+h2, h3, p, label, span {
     color: #171717;
-}
-
-.main-title {
-    font-size: clamp(25px, 3vw, 32px);
-    font-weight: 800;
-    letter-spacing: -1px;
-    color: #111111;
-    margin-bottom: 2px;
-}
-
-.subtitle {
-    font-size: 13px;
-    color: #777777;
-    margin-bottom: 17px;
 }
 
 .section-title {
