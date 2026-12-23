@@ -327,19 +327,6 @@ except Exception as e:
     st.error(f"Model loading failed: {e}")
     st.stop()
 
-
-# --------------------------------------------------
-# HEADER
-# --------------------------------------------------
-
-st.markdown("""
-<div class="main-title">🐾 Animal Classifier</div>
-<div class="subtitle">
-Upload an animal photograph to identify it.
-</div>
-""", unsafe_allow_html=True)
-
-
 # --------------------------------------------------
 # IMAGE UPLOAD
 # --------------------------------------------------
