@@ -5,6 +5,10 @@ import numpy as np
 import json
 from PIL import Image
 
+# --------------------------------------------------
+# PAGE CONFIGURATION
+# --------------------------------------------------
+
 st.set_page_config(
     page_title="Animal Classifier",
     page_icon="🐾",
@@ -12,20 +16,28 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# ---------------- CSS ----------------
+# --------------------------------------------------
+# WHITE-GREY THEME
+# --------------------------------------------------
+
 st.markdown("""
 <style>
+
+/* Global */
 :root {
     color-scheme: light;
 }
 
-.stApp {
-    background: #ffffff;
-    color: #171717;
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+section.main {
+    background: #ffffff !important;
+    color: #111111 !important;
 }
 
 header[data-testid="stHeader"] {
-    background: #ffffff;
+    background: #ffffff !important;
 }
 
 .block-container {
@@ -33,45 +45,89 @@ header[data-testid="stHeader"] {
     padding: 1rem 1.5rem 0.5rem;
 }
 
-h1, h2, h3, p, label {
+/* Text */
+h1, h2, h3, p, label, span {
     color: #171717;
 }
 
 .main-title {
-    font-size: clamp(24px, 3vw, 31px);
+    font-size: clamp(25px, 3vw, 32px);
     font-weight: 800;
     letter-spacing: -1px;
+    color: #111111;
     margin-bottom: 2px;
 }
 
 .subtitle {
-    color: #777777;
     font-size: 13px;
-    margin-bottom: 15px;
+    color: #777777;
+    margin-bottom: 17px;
 }
 
 .section-title {
     font-size: 14px;
     font-weight: 750;
-    margin-bottom: 9px;
     color: #222222;
+    margin-bottom: 10px;
 }
 
+/* Panels */
 .panel {
     background: #ffffff;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e4e4e4;
     border-radius: 13px;
     padding: 15px;
-    min-height: 330px;
+    min-height: 300px;
 }
 
+/* FILE UPLOADER - FORCE LIGHT THEME */
 [data-testid="stFileUploader"] {
-    background: #f5f5f5;
-    border: 1px solid #e6e6e6;
-    border-radius: 10px;
-    padding: 8px;
+    background: #f3f3f3 !important;
+    color: #111111 !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 11px !important;
+    padding: 10px !important;
 }
 
+[data-testid="stFileUploader"] section {
+    background: #f3f3f3 !important;
+    color: #111111 !important;
+    border: none !important;
+}
+
+[data-testid="stFileUploader"] div,
+[data-testid="stFileUploader"] span,
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] label {
+    color: #111111 !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stFileUploader"] button:hover {
+    background: #eaeaea !important;
+    color: #111111 !important;
+    border-color: #999999 !important;
+}
+
+/* Uploaded file details */
+[data-testid="stFileUploaderFile"] {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stFileUploaderFile"] * {
+    color: #111111 !important;
+}
+
+/* Image preview */
 [data-testid="stImage"] {
     display: flex;
     justify-content: center;
@@ -79,20 +135,21 @@ h1, h2, h3, p, label {
 }
 
 [data-testid="stImage"] img {
-    max-height: 235px;
-    width: auto;
+    max-height: 225px;
     max-width: 100%;
+    width: auto;
     object-fit: contain;
     border-radius: 9px;
 }
 
+/* Prediction */
 .prediction {
-    font-size: clamp(36px, 5vw, 55px);
+    font-size: clamp(38px, 5vw, 56px);
     line-height: 1.1;
     font-weight: 850;
     letter-spacing: -2px;
     color: #111111;
-    margin: 14px 0 5px;
+    margin: 15px 0 5px;
     overflow-wrap: anywhere;
 }
 
@@ -105,48 +162,61 @@ h1, h2, h3, p, label {
 .top-title {
     font-size: 13px;
     font-weight: 750;
-    margin-bottom: 10px;
     color: #222222;
+    margin-bottom: 10px;
 }
 
 .top-prediction {
     font-size: 13px;
     color: #333333;
-    padding: 7px 0;
+    padding: 8px 0;
     border-bottom: 1px solid #eeeeee;
 }
 
+/* Buttons */
 .stButton > button {
-    background: #202020;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
+    background: #222222 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
     min-height: 39px;
     font-weight: 650;
     width: 100%;
 }
 
 .stButton > button:hover {
-    background: #444444;
-    color: #ffffff;
+    background: #444444 !important;
+    color: #ffffff !important;
 }
 
-div[data-testid="stAlert"] {
-    background: #f5f5f5;
-    color: #222222;
-    border: 1px solid #e5e5e5;
+/* Messages */
+[data-testid="stAlert"] {
+    background: #f5f5f5 !important;
+    color: #222222 !important;
+    border: 1px solid #e5e5e5 !important;
 }
 
+[data-testid="stAlert"] p {
+    color: #222222 !important;
+}
+
+/* Footer */
 .footer {
     text-align: center;
     color: #999999;
     font-size: 11px;
-    margin-top: 12px;
+    margin-top: 13px;
 }
 
+footer {
+    visibility: hidden;
+}
+
+/* Mobile */
 @media (max-width: 700px) {
+
     .block-container {
-        padding: 0.7rem 0.8rem 0.4rem;
+        padding: 0.7rem 0.8rem 0.5rem;
     }
 
     .panel {
@@ -168,7 +238,7 @@ div[data-testid="stAlert"] {
 
     .stHorizontalBlock {
         flex-wrap: wrap !important;
-        gap: 10px !important;
+        gap: 12px !important;
     }
 
     .stHorizontalBlock > div {
@@ -177,28 +247,31 @@ div[data-testid="stAlert"] {
     }
 }
 
+/* Short desktop screens */
 @media (max-height: 760px) and (min-width: 701px) {
+
     .block-container {
         padding-top: 0.5rem;
     }
 
     .panel {
-        min-height: 285px;
+        min-height: 270px;
         padding: 12px;
     }
 
     [data-testid="stImage"] img {
-        max-height: 190px;
+        max-height: 180px;
     }
 }
 
-footer {
-    visibility: hidden;
-}
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------- LABELS ----------------
+
+# --------------------------------------------------
+# ANIMAL LABELS
+# --------------------------------------------------
+
 ANIMAL_NAMES = {
     "cane": "Dog",
     "cavallo": "Horse",
@@ -212,35 +285,64 @@ ANIMAL_NAMES = {
     "scoiattolo": "Squirrel"
 }
 
-# ---------------- MODEL ----------------
+
+# --------------------------------------------------
+# LOAD TFLITE MODEL
+# --------------------------------------------------
+
 @st.cache_resource
 def load_model():
+
     interpreter = tf.lite.Interpreter(
         model_path="animal_model.tflite"
     )
+
     interpreter.allocate_tensors()
+
     return interpreter
+
 
 @st.cache_data
 def load_labels():
-    with open("class_names.json", "r", encoding="utf-8") as f:
-        return json.load(f)
+
+    with open(
+        "class_names.json",
+        "r",
+        encoding="utf-8"
+    ) as file:
+
+        return json.load(file)
+
 
 try:
+
     interpreter = load_model()
     class_names = load_labels()
+
     input_details = interpreter.get_input_details()
     output_details = interpreter.get_output_details()
+
 except Exception as e:
+
     st.error(f"Model loading failed: {e}")
     st.stop()
 
-# ---------------- HEADER ----------------
-st.markdown(
-    '<div class="main-title">🐾 Animal Classifier</div>'
-    '<div class="subtitle">Upload an animal photograph to identify it.</div>',
-    unsafe_allow_html=True
-)
+
+# --------------------------------------------------
+# HEADER
+# --------------------------------------------------
+
+st.markdown("""
+<div class="main-title">🐾 Animal Classifier</div>
+<div class="subtitle">
+Upload an animal photograph to identify it.
+</div>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# IMAGE UPLOAD
+# --------------------------------------------------
 
 uploaded_file = st.file_uploader(
     "Upload Image",
@@ -248,68 +350,120 @@ uploaded_file = st.file_uploader(
     label_visibility="visible"
 )
 
-# ---------------- MAIN CONTENT ----------------
+
+# --------------------------------------------------
+# PREDICTION FUNCTION
+# --------------------------------------------------
+
+def get_animal(index):
+
+    label = class_names[index]
+
+    if isinstance(label, dict):
+        label = label.get("name", str(label))
+
+    return ANIMAL_NAMES.get(
+        str(label).lower(),
+        str(label).capitalize()
+    )
+
+
+def predict_animal(image):
+
+    resized = image.resize((224, 224))
+
+    image_array = np.array(
+        resized,
+        dtype=np.float32
+    )[None, ...]
+
+    input_dtype = input_details[0]["dtype"]
+
+    if input_dtype == np.uint8:
+
+        scale, zero_point = input_details[0]["quantization"]
+
+        if scale > 0:
+            image_array = (
+                image_array / scale + zero_point
+            ).astype(np.uint8)
+        else:
+            image_array = image_array.astype(np.uint8)
+
+    elif input_dtype == np.int8:
+
+        scale, zero_point = input_details[0]["quantization"]
+
+        if scale > 0:
+            image_array = (
+                image_array / scale + zero_point
+            ).astype(np.int8)
+        else:
+            image_array = image_array.astype(np.int8)
+
+    interpreter.set_tensor(
+        input_details[0]["index"],
+        image_array
+    )
+
+    interpreter.invoke()
+
+    predictions = interpreter.get_tensor(
+        output_details[0]["index"]
+    )[0]
+
+    return predictions
+
+
+# --------------------------------------------------
+# MAIN INTERFACE
+# --------------------------------------------------
+
 if uploaded_file is not None:
 
-    image = Image.open(uploaded_file).convert("RGB")
+    try:
 
-    left, right = st.columns([1, 1], gap="medium")
+        image = Image.open(uploaded_file).convert("RGB")
 
-    with left:
-        st.markdown(
-            '<div class="section-title">Uploaded Image</div>',
-            unsafe_allow_html=True
-        )
-        st.image(image, width=300)
-
-    with right:
-        st.markdown(
-            '<div class="section-title">Prediction Result</div>',
-            unsafe_allow_html=True
+        left, right = st.columns(
+            [1, 1],
+            gap="medium"
         )
 
-        try:
-            resized = image.resize((224, 224))
-            image_array = np.array(
-                resized, dtype=np.float32
-            )[None, ...]
+        # IMAGE PANEL
+        with left:
 
-            if input_details[0]["dtype"] == np.uint8:
-                scale, zero_point = input_details[0]["quantization"]
-                image_array = (
-                    image_array / scale + zero_point
-                ).astype(np.uint8)
-
-            elif input_details[0]["dtype"] == np.int8:
-                scale, zero_point = input_details[0]["quantization"]
-                image_array = (
-                    image_array / scale + zero_point
-                ).astype(np.int8)
-
-            interpreter.set_tensor(
-                input_details[0]["index"],
-                image_array
+            st.markdown(
+                '<div class="section-title">Uploaded Image</div>',
+                unsafe_allow_html=True
             )
-            interpreter.invoke()
 
-            predictions = interpreter.get_tensor(
-                output_details[0]["index"]
-            )[0]
+            st.image(
+                image,
+                width=280
+            )
 
-            top_indices = np.argsort(predictions)[::-1][:3]
+        # RESULT PANEL
+        with right:
+
+            st.markdown(
+                '<div class="section-title">Prediction Result</div>',
+                unsafe_allow_html=True
+            )
+
+            predictions = predict_animal(image)
+
+            top_indices = np.argsort(
+                predictions
+            )[::-1][:3]
+
             best_index = int(top_indices[0])
 
-            def get_animal(index):
-                label = class_names[index]
-                if isinstance(label, dict):
-                    label = label.get("name", str(label))
-                return ANIMAL_NAMES.get(
-                    str(label).lower(),
-                    str(label).capitalize()
-                )
-
             animal = get_animal(best_index)
-            confidence = float(predictions[best_index]) * 100
+
+            confidence = (
+                float(predictions[best_index]) * 100
+            )
 
             st.markdown(
                 f'<div class="prediction">{animal}</div>',
@@ -317,7 +471,9 @@ if uploaded_file is not None:
             )
 
             st.markdown(
-                f'<div class="confidence">Confidence: {confidence:.2f}%</div>',
+                f'<div class="confidence">'
+                f'Confidence: {confidence:.2f}%'
+                f'</div>',
                 unsafe_allow_html=True
             )
 
@@ -327,8 +483,12 @@ if uploaded_file is not None:
             )
 
             for index in top_indices:
+
                 label = get_animal(int(index))
-                percentage = float(predictions[index]) * 100
+
+                percentage = (
+                    float(predictions[index]) * 100
+                )
 
                 st.markdown(
                     f'<div class="top-prediction">'
@@ -337,20 +497,28 @@ if uploaded_file is not None:
                     unsafe_allow_html=True
                 )
 
-        except Exception as e:
-            st.error(f"Prediction failed: {e}")
+    except Exception as e:
+
+        st.error(f"Prediction failed: {e}")
 
 else:
-    st.markdown(
-        '<div class="panel">'
-        '<div class="section-title">Prediction Result</div>'
-        '<p style="color:#888;font-size:13px;">'
-        'Upload an animal photograph to see its prediction here.'
-        '</p></div>',
-        unsafe_allow_html=True
-    )
 
-st.markdown(
-    '<div class="footer">Animal recognition powered by TensorFlow Lite</div>',
-    unsafe_allow_html=True
-)
+    st.markdown("""
+    <div class="panel">
+        <div class="section-title">Prediction Result</div>
+        <p style="color:#777777;font-size:13px;">
+            Upload an animal photograph to see the prediction here.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# FOOTER
+# --------------------------------------------------
+
+st.markdown("""
+<div class="footer">
+Animal recognition powered by TensorFlow Lite
+</div>
+""", unsafe_allow_html=True)
