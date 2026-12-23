@@ -80,13 +80,19 @@ h1, h2, h3, p, label, span {
     min-height: 300px;
 }
 
-/* FILE UPLOADER - FORCE LIGHT THEME */
+/* FILE UPLOADER */
 [data-testid="stFileUploader"] {
     background: #f3f3f3 !important;
     color: #111111 !important;
     border: 1px solid #dddddd !important;
     border-radius: 11px !important;
     padding: 10px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: #999999 !important;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
 [data-testid="stFileUploader"] section {
@@ -108,12 +114,14 @@ h1, h2, h3, p, label, span {
     border: 1px solid #cccccc !important;
     border-radius: 7px !important;
     font-weight: 600 !important;
+    transition: all 0.2s ease !important;
 }
 
 [data-testid="stFileUploader"] button:hover {
     background: #eaeaea !important;
     color: #111111 !important;
     border-color: #999999 !important;
+    transform: translateY(-1px);
 }
 
 /* Uploaded file details */
@@ -173,20 +181,44 @@ h1, h2, h3, p, label, span {
     border-bottom: 1px solid #eeeeee;
 }
 
-/* Buttons */
+/* Interactive Buttons */
 .stButton > button {
     background: #222222 !important;
     color: #ffffff !important;
-    border: none !important;
+    border: 1px solid #222222 !important;
     border-radius: 8px !important;
     min-height: 39px;
     font-weight: 650;
     width: 100%;
+    transition: all 0.2s ease-in-out !important;
+    box-shadow: none !important;
 }
 
 .stButton > button:hover {
     background: #444444 !important;
     color: #ffffff !important;
+    border-color: #444444 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12) !important;
+}
+
+.stButton > button:active {
+    transform: scale(0.98);
+    box-shadow: none !important;
+}
+
+.stButton > button:focus-visible {
+    outline: 2px solid #777777 !important;
+    outline-offset: 3px !important;
+}
+
+.stButton > button:disabled {
+    background: #eeeeee !important;
+    color: #999999 !important;
+    border-color: #dddddd !important;
+    transform: none !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
 }
 
 /* Messages */
@@ -327,14 +359,27 @@ except Exception as e:
     st.error(f"Model loading failed: {e}")
     st.stop()
 
+
 # --------------------------------------------------
 # IMAGE UPLOAD
 # --------------------------------------------------
 
+def clear_uploaded_image():
+    st.session_state["animal_upload"] = None
+
+
 uploaded_file = st.file_uploader(
     "Upload Image",
     type=["jpg", "jpeg", "png", "webp"],
-    label_visibility="visible"
+    label_visibility="visible",
+    key="animal_upload"
+)
+
+st.button(
+    "↻ Clear Image",
+    on_click=clear_uploaded_image,
+    disabled=uploaded_file is None,
+    use_container_width=True
 )
 
 
