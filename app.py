@@ -1,9 +1,9 @@
 
 import streamlit as st
-import tensorflow as tf
 import numpy as np
 import json
 from PIL import Image
+from tflite_runtime.interpreter import Interpreter
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -317,7 +317,7 @@ ANIMAL_NAMES = {
 @st.cache_resource
 def load_model():
 
-    interpreter = tf.lite.Interpreter(
+    interpreter = Interpreter(
         model_path="animal_model.tflite"
     )
 
