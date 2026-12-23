@@ -524,7 +524,7 @@ if uploaded_file is not None:
 
                 st.markdown(
                     f'<div class="top-prediction">'
-                    f'<b>{label}</b> — {percentage:.2f}%'
+                    f'<b>{label}</b> - {percentage:.2f}%'
                     f'</div>',
                     unsafe_allow_html=True
                 )
